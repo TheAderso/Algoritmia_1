@@ -1,0 +1,19 @@
+1
+
+Entrada: Ingrese la primera nota: 4.0
+
+Ingrese la segunda nota: 3.5
+
+Ingrese la tercera nota: 5.0
+
+Salida: El promedio de las notas es: 4.1666667
+
+2
+
+Entrada: Ingrese la primera nota: 3.0
+
+Ingrese la segunda nota: 4.0
+
+Ingrese la tercera nota: 5.0
+
+Salida: El promedio de las notas es: 4
