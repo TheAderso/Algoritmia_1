@@ -1,0 +1,303 @@
+============================================================
+TABLA DE VERDAD - VALIDACION DE REGISTRO
+============================================================
+
+DESCRIPCION:
+
+Este algoritmo determina si una persona cumple con los requisitos necesarios para realizar su registro. Para permitir el acceso, se deben cumplir las siguientes condiciones:
+
+1. La persona debe tener como minimo 14 años.
+2. Debe confirmar la aceptacion de los terminos ingresando la letra "S".
+
+VARIABLES LOGICAS:
+
+P: El usuario tiene 14 años o mas (edad >= 14).
+Q: El usuario acepta los terminos (respuesta = "S").
+
+OPERACION LOGICA:
+
+P Y Q (Conjuncion)
+
+TABLA DE VERDAD:
+
+```
++-----------+-----------+-----------+----------------------+
+| P         | Q         | P Y Q     | Resultado            |
++-----------+-----------+-----------+----------------------+
+| V         | V         | V         | Registro permitido   |
+| V         | F         | F         | Registro rechazado   |
+| F         | V         | F         | Registro rechazado   |
+| F         | F         | F         | Registro rechazado   |
++-----------+-----------+-----------+----------------------+
+```
+
+CASOS DE PRUEBA:
+
+```
++------+-----------+---------+---------+--------------------+
+| Edad | Respuesta | P       | Q       | Resultado          |
++------+-----------+---------+---------+--------------------+
+| 21   | S         | V       | V       | Registro permitido |
+| 16   | N         | V       | F       | Registro rechazado |
+| 10   | S         | F       | V       | Registro rechazado |
+| 13   | N         | F       | F       | Registro rechazado |
+| 14   | S         | V       | V       | Registro permitido |
++------+-----------+---------+---------+--------------------+
+```
+
+CONCLUSION:
+
+El registro solamente se realiza cuando las dos condiciones son verdaderas. Si alguna de ellas no se cumple, el sistema rechaza la solicitud.
+
+============================================================
+TABLA DE VERDAD - COMPROBACION DE EDAD
+============================================================
+
+DESCRIPCION:
+
+El objetivo de esta validacion es comprobar que la edad ingresada se encuentre dentro de un rango permitido, desde los 0 hasta los 120 años. Cualquier numero fuera de estos limites sera considerado incorrecto.
+
+VARIABLES LOGICAS:
+
+P: La edad ingresada es negativa (edad < 0).
+Q: La edad ingresada supera los 120 años (edad > 120).
+
+OPERACION LOGICA:
+
+P O Q (Disyuncion)
+
+TABLA DE VERDAD:
+
+```
++-----------+-----------+-----------+--------------------+
+| P         | Q         | P O Q     | Resultado          |
++-----------+-----------+-----------+--------------------+
+| V         | V         | V         | Edad no permitida  |
+| V         | F         | V         | Edad no permitida  |
+| F         | V         | V         | Edad no permitida  |
+| F         | F         | F         | Edad aceptada      |
++-----------+-----------+-----------+--------------------+
+```
+
+CASOS DE PRUEBA:
+
+```
++--------+-----------+-----------+--------------------+
+| Edad   | P         | Q         | Resultado          |
++--------+-----------+-----------+--------------------+
+| -12    | V         | F         | Edad no permitida  |
+| 0      | F         | F         | Edad aceptada      |
+| 21     | F         | F         | Edad aceptada      |
+| 85     | F         | F         | Edad aceptada      |
+| 120    | F         | F         | Edad aceptada      |
+| 135    | F         | V         | Edad no permitida  |
++--------+-----------+-----------+--------------------+
+```
+
+CONCLUSION:
+
+Si alguna de las condiciones es verdadera, la edad ingresada se encuentra fuera del rango permitido.
+
+La combinacion V y V se incluye como parte de la tabla de verdad teorica, aunque una misma edad no puede ser menor que 0 y mayor que 120 simultaneamente.
+
+============================================================
+TABLA DE VERDAD - SISTEMA DE PARQUEADERO
+============================================================
+
+1. COMPROBACION DEL TIPO DE VEHICULO
+
+DESCRIPCION:
+
+El sistema verifica que el vehiculo ingresado corresponda a una de las dos categorias permitidas: CARRO o MOTO. Si el usuario introduce una categoria diferente, el sistema mostrara un mensaje de error.
+
+VARIABLES LOGICAS:
+
+P: El vehiculo es diferente de CARRO.
+Q: El vehiculo es diferente de MOTO.
+
+OPERACION LOGICA:
+
+P Y Q (Conjuncion)
+
+TABLA DE VERDAD:
+
+```
++-----------+-----------+-----------+----------------------+
+| P         | Q         | P Y Q     | Resultado            |
++-----------+-----------+-----------+----------------------+
+| V         | V         | V         | Vehiculo no valido   |
+| V         | F         | F         | Moto aceptada        |
+| F         | V         | F         | Carro aceptado       |
+| F         | F         | F         | Caso imposible       |
++-----------+-----------+-----------+----------------------+
+```
+
+CASOS DE PRUEBA:
+
+```
++-------------+---------+---------+---------------------+
+| Vehiculo    | P       | Q       | Resultado           |
++-------------+---------+---------+---------------------+
+| CARRO       | F       | V       | Vehiculo aceptado   |
+| MOTO        | V       | F       | Vehiculo aceptado   |
+| BICICLETA   | V       | V       | Vehiculo rechazado  |
+| CAMION      | V       | V       | Vehiculo rechazado  |
++-------------+---------+---------+---------------------+
+```
+
+OBSERVACION:
+
+La ultima combinacion de la tabla de verdad no puede presentarse en una ejecucion real, debido a que un mismo valor no puede ser CARRO y MOTO al mismo tiempo.
+
+------------------------------------------------------------
+
+2. VERIFICACION DEL TIEMPO INGRESADO
+
+DESCRIPCION:
+
+El tiempo de permanencia dentro del parqueadero debe ser igual o superior a cero. Los valores negativos generan un error.
+
+CONDICION:
+
+minutos < 0
+
+CASOS DE PRUEBA:
+
+```
++------------+-----------+-----------------------+
+| Minutos    | Condicion | Resultado             |
++------------+-----------+-----------------------+
+| -25        | V         | Tiempo incorrecto     |
+| -3         | V         | Tiempo incorrecto     |
+| 0          | F         | Tiempo aceptado       |
+| 20         | F         | Tiempo aceptado       |
+| 45         | F         | Tiempo aceptado       |
+| 180        | F         | Tiempo aceptado       |
++------------+-----------+-----------------------+
+```
+
+------------------------------------------------------------
+
+3. VALIDACION DEL TIEMPO GRATUITO
+
+DESCRIPCION:
+
+El parqueadero ofrece los primeros 15 minutos sin costo. Cuando el tiempo de permanencia supera este limite, se realiza el calculo de la tarifa correspondiente.
+
+CONDICION:
+
+minutos <= 15
+
+CASOS DE PRUEBA:
+
+```
++------------+-----------+-----------------------+
+| Minutos    | Condicion | Accion                |
++------------+-----------+-----------------------+
+| 0          | V         | No genera cobro       |
+| 5          | V         | No genera cobro       |
+| 12         | V         | No genera cobro       |
+| 15         | V         | No genera cobro       |
+| 16         | F         | Calcula la tarifa     |
+| 35         | F         | Calcula la tarifa     |
+| 85         | F         | Calcula la tarifa     |
++------------+-----------+-----------------------+
+```
+
+------------------------------------------------------------
+
+4. CALCULO DE HORAS Y FRACCIONES
+
+DESCRIPCION:
+
+Cuando existen minutos sobrantes despues de calcular las horas completas, el sistema agrega una hora adicional al cobro. Si no quedan minutos restantes, conserva la cantidad de horas calculadas.
+
+CONDICION:
+
+residuo > 0
+
+CASOS DE PRUEBA:
+
+```
++------------+-----------+-------------------------+
+| Residuo    | Condicion | Accion                  |
++------------+-----------+-------------------------+
+| 0          | F         | Conserva las horas      |
+| 5          | V         | Agrega una hora         |
+| 12         | V         | Agrega una hora         |
+| 25         | V         | Agrega una hora         |
+| 45         | V         | Agrega una hora         |
+| 59         | V         | Agrega una hora         |
++------------+-----------+-------------------------+
+```
+
+------------------------------------------------------------
+
+5. CONTROL DEL LIMITE MAXIMO DE PAGO
+
+DESCRIPCION:
+
+El valor maximo que puede cobrar el parqueadero es de $30.000. Si el resultado del calculo supera esta cantidad, el sistema ajusta automaticamente el total al limite establecido.
+
+CONDICION:
+
+total > 30000
+
+CASOS DE PRUEBA:
+
+```
++------------+-----------+--------------------------+
+| Total      | Condicion | Valor final              |
++------------+-----------+--------------------------+
+| $8.000     | F         | $8.000                   |
+| $15.000    | F         | $15.000                  |
+| $27.000    | F         | $27.000                  |
+| $30.000    | F         | $30.000                  |
+| $32.000    | V         | $30.000                  |
+| $48.000    | V         | $30.000                  |
++------------+-----------+--------------------------+
+```
+
+------------------------------------------------------------
+
+6. COMPROBACION DE FACTURA Y APLICACION DEL DESCUENTO
+
+DESCRIPCION:
+
+El sistema comprueba si el usuario confirma la condicion relacionada con la factura. En caso de ingresar la letra "S", se aplica una reduccion del 50% sobre el valor correspondiente. Si responde "N", el precio permanece sin modificaciones.
+
+CONDICION:
+
+factura = "S"
+
+TABLA DE CONDICION:
+
+```
++------------+-----------+--------------------------+
+| Respuesta  | Condicion | Accion                   |
++------------+-----------+--------------------------+
+| S          | V         | Descuento del 50%        |
+| N          | F         | Conserva el precio       |
++------------+-----------+--------------------------+
+```
+
+CASOS DE PRUEBA:
+
+```
++------------+------------+------------+------------+
+| Total      | Factura    | Descuento  | Pago final |
++------------+------------+------------+------------+
+| $20.000    | S          | $10.000    | $10.000    |
+| $16.000    | N          | $0         | $16.000    |
+| $30.000    | S          | $15.000    | $15.000    |
+| $12.000    | N          | $0         | $12.000    |
++------------+------------+------------+------------+
+```
+
+============================================================
+CONCLUSION GENERAL
+============================================================
+
+Las tablas de verdad permiten identificar los diferentes resultados que puede generar un algoritmo dependiendo de las condiciones establecidas. Mediante los operadores logicos Y y O, es posible controlar las decisiones que toma un programa.
+
+Los casos de prueba ayudan a comprobar que las validaciones funcionen correctamente, incluyendo valores permitidos, valores incorrectos y valores que se encuentran justo en los limites establecidos.
